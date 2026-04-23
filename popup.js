@@ -24,25 +24,12 @@ toggle.addEventListener('click', () => {
     const next = !data.enabled;
     chrome.storage.local.set({ enabled: next });
     updateToggle(next);
-    setIcon(next);
   });
 });
 
-function setIcon(enabled) {
-  const name = enabled ? 'nope-on' : 'nope-off';
-  chrome.action.setIcon({
-    path: {
-      16: `icon/${name}-16.png`,
-      32: `icon/${name}-32.png`,
-      48: `icon/${name}-48.png`,
-      128: `icon/${name}-128.png`
-    }
-  });
-}
-
 editLink.addEventListener('click', () => {
-  editor.style.display = editor.style.display === 'none' ? 'block' : 'block';
-  editLink.style.display = 'none';
+  editor.classList.remove('hidden');
+  editLink.classList.add('hidden');
 });
 
 save.addEventListener('click', () => {
@@ -51,6 +38,8 @@ save.addEventListener('click', () => {
     .map(d => d.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0].trim().toLowerCase())
     .filter(Boolean);
   chrome.storage.local.set({ domains: list });
-  editor.style.display = 'none';
-  editLink.style.display = 'block';
+  editor.classList.add('hidden');
+  editLink.classList.remove('hidden');
+  status.classList.remove('hidden');
+  setTimeout(() => status.classList.add('hidden'), 1500);
 });

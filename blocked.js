@@ -1,4 +1,3 @@
-document.getElementById('back').addEventListener('click', (e) => {
-  e.preventDefault();
+document.getElementById('back').addEventListener('click', () => {
   history.back();
 });
