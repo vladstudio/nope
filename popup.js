@@ -48,7 +48,7 @@ editLink.addEventListener('click', () => {
 save.addEventListener('click', () => {
   const list = domains.value
     .split('\n')
-    .map(d => d.trim().toLowerCase())
+    .map(d => d.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0].trim().toLowerCase())
     .filter(Boolean);
   chrome.storage.local.set({ domains: list });
   editor.style.display = 'none';

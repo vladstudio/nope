@@ -27,7 +27,7 @@ function updateRules() {
       let nextId = 1;
 
       if (data.enabled && data.domains.length) {
-        const unique = [...new Set(data.domains.map(d => d.trim().toLowerCase()).filter(Boolean))];
+        const unique = [...new Set(data.domains.filter(Boolean))];
         unique.forEach((domain) => {
           addRules.push({
             id: nextId++,
