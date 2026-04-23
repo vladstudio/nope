@@ -7,6 +7,15 @@ const status = document.getElementById('status');
 
 const iconOff = document.getElementById('iconOff');
 const iconOn = document.getElementById('iconOn');
+let statusTimer;
+
+function normalizeDomain(value) {
+  try {
+    return new URL(`https://${value.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^www\./, '')}`).hostname;
+  } catch {
+    return '';
+  }
+}
 
 function updateToggle(enabled) {
   toggle.className = enabled ? 'track on' : 'track';
@@ -33,13 +42,12 @@ editLink.addEventListener('click', () => {
 });
 
 save.addEventListener('click', () => {
-  const list = domains.value
-    .split('\n')
-    .map(d => d.replace(/^(https?:\/\/)?(www\.)?/, '').split('/')[0].trim().toLowerCase())
-    .filter(Boolean);
+  const list = [...new Set(domains.value.split('\n').map(normalizeDomain).filter(Boolean))];
   chrome.storage.local.set({ domains: list });
+  domains.value = list.join('\n');
   editor.classList.add('hidden');
   editLink.classList.remove('hidden');
   status.classList.remove('hidden');
-  setTimeout(() => status.classList.add('hidden'), 1500);
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => status.classList.add('hidden'), 1500);
 });

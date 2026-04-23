@@ -43,13 +43,13 @@ body { width: 300px; }
     <img id="iconOn" src="icon/nope-on.svg" alt="on">
   </div>
   <div class="footer">
-    <a id="editLink">Edit blocked sites</a>
+    <button class="subtle" id="editLink" type="button">Edit blocked sites</button>
     <a href="https://nope.vlad.studio" target="_blank">Nope</a>
   </div>
   <div id="editor" class="hidden">
     <textarea id="domains" placeholder="example.com&#10;reddit.com&#10;twitter.com"></textarea>
     <button id="save">Save</button>
-    <div id="status">Saved!</div>
+    <div id="status" class="hidden">Saved!</div>
   </div>
   <script src="popup.js"></script>
 </body>
