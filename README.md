@@ -10,7 +10,7 @@ A tiny Chrome extension that blocks distracting websites with a big, fat **NOPE.
 
 Homepage: [nope.vlad.studio](https://nope.vlad.studio)
 
-My other apps: [apps.vlad.studio](https://apps.vlad.studio)
+My other apps: [vlad.studio/mac-apps](https://vlad.studio/mac-apps)
 
 ## License
 
